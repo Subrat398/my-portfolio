@@ -7,9 +7,9 @@ export const PERSONAL_INFO = {
   name: 'Subrat Pradhan',
   initials: 'SP',
   headline:
-    'MCA Graduate | Python Developer | Machine Learning & Data Analytics Enthusiast',
+    'MCA Graduate | Python Developer | Data Analytics, ML & Generative AI',
   heroIntro:
-    'I am a passionate technology graduate interested in building practical software solutions and intelligent applications using Python, Machine Learning and modern web technologies.',
+    'I build practical data analytics pipelines, machine learning models, and multi-agent AI applications using Python, SQL, Google Gemini, and modern web technologies.',
   profileImage: '/profile.jpg',
   profileAlt: 'Subrat Pradhan portrait photo',
   resumeUrl: '/Subrat_Pradhan_Resume.pdf',
@@ -23,7 +23,7 @@ export const SOCIAL_LINKS = {
   email: 'subratpradhan485@gmail.com',
   phone: '+91-7735335402',
   linkedin: 'https://linkedin.com/in/subrat-pradhan-543728362',
-  github: 'https://github.com/subratpradhan',
+  github: 'https://github.com/Subrat398',
   portfolio: 'https://subrat398.github.io/portfolio/',
 };
 
@@ -39,9 +39,9 @@ export const NAV_ITEMS = [
 
 export const ABOUT_CONTENT = {
   paragraphs: [
-    'I am an MCA graduate from Centurion University of Technology and Management, Bhubaneswar (2024–2026) with a strong foundation in Python development, SQL, Data Analytics, Machine Learning, and Artificial Intelligence.',
-    'Currently advancing my applied analytics and engineering skills through Data Analytics and Data Science training at QSpiders, Bangalore, while building AI-powered applications like QueryLens AI.',
-    'I enjoy solving real-world problems, continuously learning emerging technologies such as Generative AI and LLMs, and developing practical, reliable projects that turn data into actionable insights.',
+    'I am an MCA graduate from Centurion University of Technology and Management, Bhubaneswar (2024–2026) with a strong foundation in Python development, SQL, Data Analytics, Machine Learning, and Generative AI.',
+    'Currently advancing my applied analytics and engineering skills through Data Analytics and Data Science training at QSpiders, Bangalore, while building full-stack AI applications such as DataMind AI, RecallMe AI, and QueryLens AI.',
+    'I enjoy solving real-world problems, designing reliable deterministic + LLM workflows, and developing practical software that turns raw data into actionable insights.',
   ],
   highlights: [
     {
@@ -51,18 +51,18 @@ export const ABOUT_CONTENT = {
     },
     {
       label: 'Primary Stack',
-      value: 'Python · SQL · ML',
-      detail: 'Data pipelines, modeling & web apps',
+      value: 'Python · SQL · FastAPI',
+      detail: 'Data pipelines, ML modeling & web APIs',
     },
     {
       label: 'Analytics & BI',
-      value: 'Power BI · Tableau',
-      detail: 'Interactive dashboards & descriptive stats',
+      value: 'Power BI · EDA · ML',
+      detail: 'DAX, Power Query, Scikit-learn & Plotly',
     },
     {
-      label: 'AI Exploration',
-      value: 'GenAI · RAG · CV',
-      detail: 'Gemini API, LLMs, Prompt Engineering & NLP',
+      label: 'AI & Agentic Systems',
+      value: 'GenAI · LangGraph · RAG',
+      detail: 'Google Gemini, ChromaDB, Multi-Agent & NLP',
     },
   ],
 };
@@ -73,24 +73,30 @@ export const SKILL_CATEGORIES = [
     title: 'Programming',
     icon: 'Code2',
     accent: 'purple',
-    description: 'Core languages for backend logic, data querying, and web interactivity.',
-    skills: ['Python', 'SQL', 'JavaScript'],
+    description: 'Core languages for backend logic, data querying, and modern web apps.',
+    skills: ['Python', 'SQL', 'JavaScript', 'TypeScript'],
   },
   {
     id: 'data-analytics',
-    title: 'Data Analytics & Statistics',
+    title: 'Data Analytics & BI',
     icon: 'BarChart3',
     accent: 'blue',
-    description: 'Business intelligence, reporting, and exploratory data storytelling.',
-    skills: ['Microsoft Excel', 'Power BI', 'Tableau', 'Descriptive Statistics'],
+    description: 'Business intelligence, ETL modeling, and exploratory data storytelling.',
+    skills: [
+      'Microsoft Excel',
+      'Power BI (DAX & Power Query)',
+      'Tableau',
+      'Descriptive Statistics',
+      'EDA',
+    ],
   },
   {
     id: 'python-libraries',
-    title: 'Python Libraries',
+    title: 'Python & Visualization Libraries',
     icon: 'Layers',
     accent: 'violet',
-    description: 'Scientific computing, data manipulation, visualization, and modeling.',
-    skills: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Scikit-learn'],
+    description: 'Scientific computing, data manipulation, interactive charts, and modeling.',
+    skills: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Plotly', 'Scikit-learn'],
   },
   {
     id: 'machine-learning',
@@ -103,23 +109,24 @@ export const SKILL_CATEGORIES = [
       'Unsupervised Learning',
       'Regression',
       'Classification',
+      'Feature Engineering',
       'Model Evaluation',
     ],
   },
   {
     id: 'ai',
-    title: 'AI & Data Science',
+    title: 'AI & Agentic Workflows',
     icon: 'Sparkles',
     accent: 'blue',
-    description: 'Modern AI architectures, vision, natural language workflows, and retrieval.',
+    description: 'Generative AI, multi-agent orchestration, retrieval pipelines, and NLP.',
     skills: [
+      'Google Gemini API',
+      'LangGraph',
+      'RAG & ChromaDB',
+      'Prompt Engineering',
+      'NLP',
       'Deep Learning',
       'Computer Vision',
-      'NLP',
-      'LLM fundamentals',
-      'Generative AI',
-      'Prompt Engineering',
-      'RAG fundamentals',
     ],
   },
   {
@@ -127,8 +134,8 @@ export const SKILL_CATEGORIES = [
     title: 'Web Development',
     icon: 'Globe',
     accent: 'violet',
-    description: 'Responsive, accessible user interfaces and Python web APIs.',
-    skills: ['HTML', 'CSS', 'React', 'FastAPI', 'Streamlit'],
+    description: 'Responsive user interfaces, full-stack dashboards, and Python web APIs.',
+    skills: ['HTML', 'CSS', 'React', 'Next.js', 'FastAPI', 'Streamlit'],
   },
 ];
 
@@ -137,6 +144,50 @@ export const SKILL_CATEGORIES = [
 // Leave githubUrl / liveUrl as '' until you publish the repository or demo.
 // =============================================================================
 export const PROJECTS = [
+  {
+    id: 'datamind-ai',
+    title: 'DataMind AI',
+    category: 'Multi-Agent AI · Data Analyst',
+    description:
+      'Autonomous multi-agent data analytics platform built with LangGraph, Google Gemini, FastAPI, and Next.js 15. Turns CSV, XLSX, and JSON datasets into verified insights, multi-table joins, ML evaluations, and exportable reports.',
+    highlights: [
+      '18-node LangGraph StateGraph with 9 specialized agents, HITL cleaning approvals, and 11-layer deterministic verification',
+      'Leakage-safe Scikit-learn pipelines, read-only SQLite SQL, Plotly dashboards, and PDF/XLSX/HTML report exports',
+    ],
+    technologies: [
+      'Python',
+      'LangGraph',
+      'Google Gemini',
+      'FastAPI',
+      'Next.js 15',
+      'Scikit-learn',
+      'Plotly',
+    ],
+    githubUrl: 'https://github.com/Subrat398/datamind-ai',
+    liveUrl: '',
+  },
+  {
+    id: 'recallme-ai',
+    title: 'RecallMe AI',
+    category: 'Multimodal RAG · Second Brain',
+    description:
+      'Local-first multimodal personal memory assistant with a Neural Space Next.js UI, FastAPI backend, and Streamlit app. Captures notes, voice recordings, images, and PDFs for semantic search and citation-grounded RAG Q&A.',
+    highlights: [
+      'Multimodal ingestion pipeline using Whisper audio transcription, Tesseract OCR, and PyPDF document extraction',
+      'ChromaDB vector indexing, knowledge graph relationships, and Google Gemini RAG Q&A with exact source citations',
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'Next.js 15',
+      'ChromaDB',
+      'Google Gemini',
+      'Whisper',
+      'Streamlit',
+    ],
+    githubUrl: 'https://github.com/Subrat398/recallme-ai',
+    liveUrl: '',
+  },
   {
     id: 'querylens-ai',
     title: 'QueryLens AI',
@@ -157,49 +208,49 @@ export const PROJECTS = [
       'Plotly',
     ],
     githubUrl: 'https://github.com/Subrat398/querylens-ai',
-    liveUrl: '', // Add your deployed Streamlit / web URL here when live
+    liveUrl: '',
   },
   {
     id: 'used-car-price-prediction',
     title: 'Used Car Price Prediction',
-    category: 'Machine Learning',
+    category: 'Machine Learning · Regression',
     description:
-      'Built a machine learning regression model to predict used car prices from vehicle features using Python, Pandas and Scikit-learn.',
+      'End-to-end supervised Machine Learning regression pipeline in Python to predict used car resale prices from vehicle brand, year, mileage, fuel type, and transmission features.',
     highlights: [
-      'Data preprocessing, exploratory data analysis (EDA) & feature engineering',
-      'Regression modeling and model evaluation with Scikit-learn',
+      'Data cleaning, missing-value imputation, outlier handling, and EDA with Pandas, NumPy, Matplotlib, and Seaborn',
+      'Trained and compared Linear Regression, Decision Tree, and Random Forest models using R², MAE, and RMSE',
     ],
-    technologies: ['Python', 'Pandas', 'Scikit-learn', 'NumPy', 'EDA'],
-    githubUrl: '', // e.g. 'https://github.com/subratpradhan/used-car-price-prediction'
-    liveUrl: '', // e.g. 'https://your-demo-link.vercel.app'
+    technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn'],
+    githubUrl: '',
+    liveUrl: '',
   },
   {
-    id: 'bank-management-system',
-    title: 'Bank Management System',
-    category: 'Python & Oracle SQL',
+    id: 'customer-retail-eda',
+    title: 'Customer & Retail Exploratory Data Analysis',
+    category: 'Data Analytics · Python',
     description:
-      'Developed a Python-based banking application using Oracle SQL to manage basic banking operations, customer accounts, and transaction records.',
+      'End-to-end data wrangling and exploratory data analysis on retail transaction datasets to uncover customer purchasing behavior, category performance, and revenue drivers.',
     highlights: [
-      'Account creation, deposits, withdrawals, and balance checking features',
-      'SQL persistence for managing customer accounts and transaction history',
+      'Handled missing values, duplicates, type standardization, and IQR-based statistical outlier detection',
+      'Created histograms, box plots, correlation heatmaps, and seasonal trend plots using Matplotlib and Seaborn',
     ],
-    technologies: ['Python', 'Oracle SQL', 'Database Design', 'OOP'],
-    githubUrl: '', // e.g. 'https://github.com/subratpradhan/bank-management-system'
-    liveUrl: '', // Optional live link or walkthrough URL
+    technologies: ['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'EDA'],
+    githubUrl: '',
+    liveUrl: '',
   },
   {
     id: 'sales-performance-dashboard',
-    title: 'Sales Performance Analysis Dashboard',
-    category: 'Data Analytics & BI',
+    title: 'Sales Data Analysis Dashboard',
+    category: 'Business Intelligence · Power BI',
     description:
-      'Created an interactive Power BI dashboard using Excel data to analyze sales performance, track key business metrics, and surface actionable insights.',
+      'Interactive multi-page Power BI dashboard analyzing sales performance, revenue growth, profit margins, and regional and product-category distribution from Excel and SQL datasets.',
     highlights: [
-      'Charts, filters, and dynamic visuals to identify sales trends',
-      'Executive KPI reporting built from structured Excel datasets',
+      'Cleaned and transformed datasets with Power Query (ETL) into a relational star schema data model',
+      'Authored custom DAX measures (Total Sales, Profit Margin %, YoY Growth) with dynamic slicers and drill-downs',
     ],
-    technologies: ['Power BI', 'Microsoft Excel', 'Data Modeling', 'Data Visualization'],
-    githubUrl: '', // e.g. 'https://github.com/subratpradhan/sales-performance-dashboard'
-    liveUrl: '', // e.g. Power BI public embed / showcase link
+    technologies: ['Power BI', 'DAX', 'Power Query', 'Microsoft Excel', 'SQL'],
+    githubUrl: '',
+    liveUrl: '',
   },
 ];
 

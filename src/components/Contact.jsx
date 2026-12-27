@@ -134,7 +134,7 @@ export default function Contact() {
     },
     {
       label: 'GitHub',
-      value: 'github.com/subratpradhan',
+      value: 'github.com/Subrat398',
       href: SOCIAL_LINKS.github,
       icon: Github,
       external: true,

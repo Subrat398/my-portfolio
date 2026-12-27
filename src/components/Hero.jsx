@@ -110,7 +110,7 @@ export default function Hero() {
             <div className="profile-frame__footer">
               <div className="profile-frame__meta">
                 <span className="profile-frame__name">{PERSONAL_INFO.name}</span>
-                <span className="profile-frame__sub">Python · ML · Analytics</span>
+                <span className="profile-frame__sub">Python · Data · GenAI</span>
               </div>
               <span className="profile-frame__pill">MCA &apos;26</span>
             </div>
