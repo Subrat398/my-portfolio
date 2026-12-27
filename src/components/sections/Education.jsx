@@ -1,41 +1,36 @@
 import { motion } from 'framer-motion';
 import { Calendar, GraduationCap } from 'lucide-react';
-import { EDUCATION } from '../data/portfolioData';
+import { EDUCATION } from '../../data/portfolioData';
+import SectionHeading from '../ui/SectionHeading';
 
 export default function Education() {
   return (
     <section id="education" className="section" aria-labelledby="education-heading">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">
-            <GraduationCap size={14} aria-hidden="true" />
-            <span>Education</span>
-          </span>
-          <h2 id="education-heading" className="section-title">
-            Academic{' '}
-            <span className="gradient-text">foundation</span>
-          </h2>
-          <p className="section-subtitle">
-            Formal computer applications training building strong software engineering and analytical problem-solving skills.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrowIcon={GraduationCap}
+          eyebrow="Education"
+          title="Academic"
+          accent="qualifications"
+          headingId="education-heading"
+        />
 
         <div className="education__timeline">
           {EDUCATION.map((item, idx) => (
             <motion.article
               key={item.id}
               className="glass-card edu-card"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.38, delay: idx * 0.08 }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
             >
               <div className="edu-card__header">
                 <div className="edu-card__badge-group">
                   <div className="edu-card__icon" aria-hidden="true">
-                    <GraduationCap size={20} />
+                    <GraduationCap size={19} />
                   </div>
-                  <span className="edu-card__level">{item.status}</span>
+                  <span className="edu-card__level">{item.level}</span>
                 </div>
 
                 <span className="edu-card__period">
@@ -46,13 +41,10 @@ export default function Education() {
 
               <h3 className="edu-card__degree">{item.degree}</h3>
               <p className="edu-card__institution">{item.institution}</p>
-              <p className="edu-card__focus">{item.focus}</p>
 
               <div className="edu-card__footer">
-                <span className="edu-card__cgpa-label">Academic Performance</span>
-                <span className="edu-card__cgpa-value">
-                  {item.scoreLabel}: {item.scoreValue}
-                </span>
+                <span className="edu-card__cgpa-label">{item.scoreLabel}</span>
+                <span className="edu-card__cgpa-value">{item.scoreValue}</span>
               </div>
             </motion.article>
           ))}

@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, X } from 'lucide-react';
-import { NAV_ITEMS, PERSONAL_INFO } from '../data/portfolioData';
+import { Download, Eye, Menu, X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { NAV_ITEMS, PERSONAL_INFO } from '../../data/portfolioData';
 
-export default function Navbar({ activeSection }) {
+export default function Navbar({ activeSection, onOpenResume }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +32,12 @@ export default function Navbar({ activeSection }) {
   const handleNavClick = (event, id) => {
     event.preventDefault();
     setMobileOpen(false);
+
+    if (location.pathname !== '/') {
+      navigate('/', { state: { scrollTo: id } });
+      return;
+    }
+
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -39,24 +48,24 @@ export default function Navbar({ activeSection }) {
     <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <a
-          href="#home"
+          href="/#home"
           className="navbar__brand"
           onClick={(e) => handleNavClick(e, 'home')}
-          aria-label="Subrat Pradhan - Back to top"
+          title="Subrat Pradhan — Back to top"
         >
           <span className="navbar__logo-mark" aria-hidden="true">
             {PERSONAL_INFO.initials}
           </span>
-          <span>{PERSONAL_INFO.name}</span>
+          <span className="navbar__brand-text">{PERSONAL_INFO.name}</span>
         </a>
 
         <nav className="navbar__links" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = location.pathname === '/' && activeSection === item.id;
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
                 className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
@@ -68,6 +77,16 @@ export default function Navbar({ activeSection }) {
         </nav>
 
         <div className="navbar__actions">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="btn btn-ghost btn-sm navbar__preview-btn"
+            aria-label="Preview resume PDF"
+          >
+            <Eye size={15} aria-hidden="true" />
+            <span>Preview</span>
+          </button>
+
           <a
             href={PERSONAL_INFO.resumeUrl}
             download={PERSONAL_INFO.resumeFileName}
@@ -103,11 +122,11 @@ export default function Navbar({ activeSection }) {
           >
             <ul className="mobile-drawer__list">
               {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
+                const isActive = location.pathname === '/' && activeSection === item.id;
                 return (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={`/#${item.id}`}
                       onClick={(e) => handleNavClick(e, item.id)}
                       className={`mobile-drawer__link ${
                         isActive ? 'mobile-drawer__link--active' : ''
@@ -119,17 +138,30 @@ export default function Navbar({ activeSection }) {
                 );
               })}
             </ul>
-
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              download={PERSONAL_INFO.resumeFileName}
-              className="btn btn-primary"
-              style={{ width: '100%' }}
-              onClick={() => setMobileOpen(false)}
-            >
-              <Download size={16} aria-hidden="true" />
-              <span>Download Resume</span>
-            </a>
+            <div className="mobile-drawer__actions">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenResume();
+                }}
+                className="btn btn-secondary btn-sm"
+                style={{ flex: 1 }}
+              >
+                <Eye size={15} aria-hidden="true" />
+                <span>Preview Resume</span>
+              </button>
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                download={PERSONAL_INFO.resumeFileName}
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-primary btn-sm"
+                style={{ flex: 1 }}
+              >
+                <Download size={15} aria-hidden="true" />
+                <span>Download PDF</span>
+              </a>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

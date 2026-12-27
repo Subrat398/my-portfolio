@@ -8,18 +8,23 @@ import {
   Globe,
   Info,
   Linkedin,
+  Loader2,
   Mail,
-  Phone,
+  MapPin,
   Send,
 } from 'lucide-react';
-import { SOCIAL_LINKS } from '../data/portfolioData';
+import { CONTACT_CONTENT, PERSONAL_INFO, SOCIAL_LINKS } from '../../data/portfolioData';
+import SectionHeading from '../ui/SectionHeading';
 
 const INITIAL_FORM = {
   name: '',
   email: '',
   subject: '',
   message: '',
+  website: '', // honeypot spam guard
 };
+
+const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() || '';
 
 function validateForm(values) {
   const errors = {};
@@ -55,6 +60,8 @@ function validateForm(values) {
 export default function Contact() {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle'); // idle | submitting | sent | draft | error
+  const [statusMessage, setStatusMessage] = useState('');
   const [validatedDraft, setValidatedDraft] = useState(null);
   const [copied, setCopied] = useState(false);
 
@@ -70,23 +77,71 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const validationErrors = validateForm(formData);
 
+    // Silent drop if automated bot fills hidden honeypot field
+    if (formData.website.trim()) {
+      return;
+    }
+
+    const validationErrors = validateForm(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setStatus('idle');
       setValidatedDraft(null);
       return;
     }
 
-    setErrors({});
-    setValidatedDraft({
+    const cleanPayload = {
       name: formData.name.trim(),
       email: formData.email.trim(),
       subject: formData.subject.trim(),
       message: formData.message.trim(),
-    });
+    };
+
+    setErrors({});
+    setStatus('submitting');
+    setStatusMessage('');
+
+    if (FORMSPREE_ENDPOINT) {
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(cleanPayload),
+        });
+
+        if (response.ok) {
+          setStatus('sent');
+          setStatusMessage('Your message was delivered successfully.');
+          setFormData(INITIAL_FORM);
+          setValidatedDraft(null);
+          return;
+        }
+        setStatus('error');
+        setStatusMessage(
+          'Unable to submit via the form endpoint. Please send via your email client below.'
+        );
+        setValidatedDraft(cleanPayload);
+      } catch {
+        setStatus('error');
+        setStatusMessage(
+          'Network error while sending. Please use your email app or copy the formatted message below.'
+        );
+        setValidatedDraft(cleanPayload);
+      }
+      return;
+    }
+
+    setValidatedDraft(cleanPayload);
+    setStatus('draft');
+    setStatusMessage(
+      'No third-party email service is configured. Your message is validated and ready to send via your email app or clipboard.'
+    );
   };
 
   const buildMailtoHref = () => {
@@ -104,7 +159,7 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      window.setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
     }
@@ -116,13 +171,6 @@ export default function Contact() {
       value: SOCIAL_LINKS.email,
       href: `mailto:${SOCIAL_LINKS.email}`,
       icon: Mail,
-      external: false,
-    },
-    {
-      label: 'Phone',
-      value: SOCIAL_LINKS.phone,
-      href: `tel:${SOCIAL_LINKS.phone.replace(/[^+\d]/g, '')}`,
-      icon: Phone,
       external: false,
     },
     {
@@ -140,8 +188,8 @@ export default function Contact() {
       external: true,
     },
     {
-      label: 'Portfolio',
-      value: 'subrat398.github.io/portfolio',
+      label: 'Website',
+      value: 'www.subratpradhan.com',
       href: SOCIAL_LINKS.portfolio,
       icon: Globe,
       external: true,
@@ -151,32 +199,27 @@ export default function Contact() {
   return (
     <section id="contact" className="section" aria-labelledby="contact-heading">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">
-            <Mail size={14} aria-hidden="true" />
-            <span>Contact</span>
-          </span>
-          <h2 id="contact-heading" className="section-title">
-            Let&apos;s connect &amp;{' '}
-            <span className="gradient-text">build together</span>
-          </h2>
-          <p className="section-subtitle">
-            Reach out for Data Analyst, Data Science, Machine Learning, Python, or AI engineering opportunities.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrowIcon={Mail}
+          eyebrow="Contact"
+          title={CONTACT_CONTENT.heading}
+          subtitle={CONTACT_CONTENT.description}
+          headingId="contact-heading"
+        />
 
         <div className="contact__grid">
           <motion.div
             className="glass-card contact__info"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.38 }}
+            transition={{ duration: 0.35 }}
           >
             <div>
               <h3 className="contact__info-title">Direct Channels</h3>
-              <p className="contact__info-sub" style={{ marginTop: 8 }}>
-                Feel free to email, call, or connect through LinkedIn and GitHub.
+              <p className="contact__location">
+                <MapPin size={15} aria-hidden="true" />
+                <span>{PERSONAL_INFO.location}</span>
               </p>
             </div>
 
@@ -211,12 +254,26 @@ export default function Contact() {
 
           <motion.div
             className="glass-card contact-form-card"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.38, delay: 0.06 }}
+            transition={{ duration: 0.35, delay: 0.05 }}
           >
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              {/* Honeypot anti-spam field */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
+
               <div className="form-row">
                 <div className="form-field">
                   <label htmlFor="contact-name" className="form-label">
@@ -273,7 +330,7 @@ export default function Contact() {
                   id="contact-subject"
                   name="subject"
                   type="text"
-                  placeholder="Opportunity, project collaboration, or inquiry"
+                  placeholder="Role opportunity, collaboration, or inquiry"
                   value={formData.subject}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.subject)}
@@ -295,7 +352,7 @@ export default function Contact() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Tell me a little about the role, project, or question..."
+                  placeholder="Share details about the opportunity or question..."
                   value={formData.message}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.message)}
@@ -310,20 +367,51 @@ export default function Contact() {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary contact-form__submit">
-                <Send size={16} aria-hidden="true" />
-                <span>Validate &amp; Prepare Message</span>
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                className="btn btn-primary contact-form__submit"
+              >
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 size={16} className="spin-icon" aria-hidden="true" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send size={16} aria-hidden="true" />
+                    <span>{FORMSPREE_ENDPOINT ? 'Send Message' : 'Prepare Email Message'}</span>
+                  </>
+                )}
               </button>
 
-              {validatedDraft && (
-                <div className="form-feedback" role="status" aria-live="polite">
+              {status === 'sent' && (
+                <div className="form-feedback form-feedback--success" role="status" aria-live="polite">
+                  <div className="form-feedback__title">
+                    <Check size={16} aria-hidden="true" />
+                    <span>Message sent</span>
+                  </div>
+                  <p className="form-feedback__text">{statusMessage}</p>
+                </div>
+              )}
+
+              {(status === 'draft' || status === 'error') && validatedDraft && (
+                <div
+                  className={`form-feedback ${
+                    status === 'error' ? 'form-feedback--error' : ''
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
                   <div className="form-feedback__title">
                     <Info size={16} aria-hidden="true" />
-                    <span>Message validated — ready to send via your email app</span>
+                    <span>
+                      {status === 'error'
+                        ? 'Direct email fallback ready'
+                        : 'Message validated — send via email'}
+                    </span>
                   </div>
-                  <p className="form-feedback__text">
-                    This portfolio is a static frontend without a backend mail server, so your message has not been sent automatically. Use your email client or copy the formatted message below.
-                  </p>
+                  <p className="form-feedback__text">{statusMessage}</p>
                   <div className="form-feedback__actions">
                     <a href={buildMailtoHref()} className="btn btn-primary btn-sm">
                       <Mail size={14} aria-hidden="true" />

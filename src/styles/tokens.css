@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Design Tokens — Subrat Pradhan Portfolio
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --bg-primary: #080b14;
+  --bg-secondary: #101521;
+  --bg-card: #111827;
+  --bg-card-elevated: rgba(17, 24, 39, 0.86);
+  --bg-surface-hover: rgba(30, 41, 59, 0.72);
+
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #6366f1;
+  --accent-highlight: #38bdf8;
+  --accent-emerald: #34d399;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
+
+  --border-default: #253047;
+  --border-subtle: rgba(37, 48, 71, 0.65);
+  --border-accent: rgba(139, 92, 246, 0.45);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #6366f1 55%, #38bdf8 100%);
+  --gradient-surface: linear-gradient(165deg, rgba(17, 24, 39, 0.92), rgba(16, 21, 33, 0.82));
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1160px;
+  --nav-height: 74px;
+  --section-py: 96px;
+  --section-py-mobile: 64px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 18px 42px -22px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-glow: 0 24px 55px -20px rgba(139, 92, 246, 0.28);
+  --shadow-button: 0 10px 28px -10px rgba(139, 92, 246, 0.55);
+
+  /* Transitions */
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
