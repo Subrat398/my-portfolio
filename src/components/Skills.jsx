@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import {
   BarChart3,
+  Bot,
   Code2,
   Cpu,
-  Globe,
   Layers,
   Sparkles,
+  Terminal,
   Wrench,
 } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
@@ -16,7 +17,9 @@ const ICON_MAP = {
   Layers,
   Cpu,
   Sparkles,
-  Globe,
+  Bot,
+  Wrench,
+  Terminal,
 };
 
 export default function Skills() {
@@ -33,7 +36,7 @@ export default function Skills() {
             <span className="gradient-text">build with</span>
           </h2>
           <p className="section-subtitle">
-            A structured toolkit spanning Python engineering, data analytics, machine learning, generative AI, and frontend development.
+            A structured toolkit spanning Python, SQL, data analytics, machine learning, deep learning, RAG, and agentic AI workflows.
           </p>
         </div>
 

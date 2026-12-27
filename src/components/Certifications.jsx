@@ -27,7 +27,7 @@ export default function Certifications() {
             <span className="gradient-text">credentials</span>
           </h2>
           <p className="section-subtitle">
-            Industry training programs, internships, and coursework across Data Science, AI, Business Intelligence, and Software Testing.
+            Hands-on training programs and certifications across Data Science, Python, SQL, and Power BI.
           </p>
         </div>
 

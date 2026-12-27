@@ -161,7 +161,7 @@ export default function Contact() {
             <span className="gradient-text">build together</span>
           </h2>
           <p className="section-subtitle">
-            Reach out for Python developer roles, data analytics opportunities, ML collaborations, or general inquiries.
+            Reach out for Data Analyst, Data Science, Machine Learning, Python, or AI engineering opportunities.
           </p>
         </div>
 

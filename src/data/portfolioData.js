@@ -7,16 +7,16 @@ export const PERSONAL_INFO = {
   name: 'Subrat Pradhan',
   initials: 'SP',
   headline:
-    'MCA Graduate | Python, Data Analytics, ML, Generative AI & Agentic AI',
+    'MCA Graduate | Python, Data Analytics, Machine Learning, Generative AI & Agentic AI',
   heroIntro:
-    'MCA graduate with hands-on experience developing Generative AI and multi-agent applications, predictive ML models, and interactive Power BI dashboards using Python, SQL, and modern AI frameworks.',
+    'MCA graduate with knowledge of Python, SQL, Data Analytics, Machine Learning, Deep Learning, Generative AI, and Agentic AI, and hands-on experience building AI applications, predictive models, and interactive dashboards.',
   profileImage: '/profile.jpg',
   profileAlt: 'Subrat Pradhan portrait photo',
   resumeUrl: '/Subrat_Pradhan_Resume.pdf',
   resumeFileName: 'Subrat_Pradhan_Resume.pdf',
   phone: '+91-7735335402',
   location: 'Bhubaneswar, Odisha, India',
-  availability: 'Open to Software, Data & ML Opportunities',
+  availability: 'Open to Data Analytics, ML & AI Opportunities',
 };
 
 export const SOCIAL_LINKS = {
@@ -39,9 +39,9 @@ export const NAV_ITEMS = [
 
 export const ABOUT_CONTENT = {
   paragraphs: [
-    'I am an MCA graduate from Centurion University of Technology and Management, Bhubaneswar (2024–2026) with strong foundations in Python, SQL, Data Analytics, Machine Learning, Deep Learning, Generative AI, and Agentic AI.',
-    'Currently pursuing hands-on Data Analytics and Data Science training at QSpiders, Bangalore, while building production-style AI applications including RecallMe AI, DataMind AI, and QueryLens AI.',
-    'I enjoy solving real-world problems with deterministic analytics, RAG pipelines, and interactive dashboards, and I am seeking opportunities to apply my technical skills and contribute to organizational growth.',
+    'MCA graduate from Centurion University of Technology and Management, Bhubaneswar (2024–2026) with knowledge of Python, SQL, Data Analytics, Machine Learning, Deep Learning, Generative AI, and Agentic AI.',
+    'Currently pursuing hands-on Data Analytics and Data Science training at QSpiders, Bangalore, with project experience building multimodal RAG systems (RecallMe AI), multi-agent analytics platforms (DataMind AI), predictive ML models, and interactive Power BI dashboards.',
+    'Seeking an opportunity to apply my technical skills, learn new technologies, and contribute to organizational growth while developing my professional skills.',
   ],
   highlights: [
     {
@@ -50,14 +50,14 @@ export const ABOUT_CONTENT = {
       detail: 'Centurion University of Technology and Management',
     },
     {
-      label: 'Programming & APIs',
+      label: 'Programming & Tools',
       value: 'Python · SQL · FastAPI',
-      detail: 'MySQL, SQLite, REST APIs, Streamlit & Docker',
+      detail: 'MySQL, SQLite, Streamlit, REST APIs, Git & Docker',
     },
     {
-      label: 'Analytics & ML',
+      label: 'Data Science & BI',
       value: 'Power BI · Scikit-learn',
-      detail: 'Power Query, DAX, EDA, Regression & Model Evaluation',
+      detail: 'Power Query, DAX, Pandas, NumPy, EDA & Modeling',
     },
     {
       label: 'GenAI & Agentic AI',
@@ -69,11 +69,11 @@ export const ABOUT_CONTENT = {
 
 export const SKILL_CATEGORIES = [
   {
-    id: 'programming',
+    id: 'programming-databases',
     title: 'Programming & Databases',
     icon: 'Code2',
     accent: 'purple',
-    description: 'Core languages, relational databases, and foundational software design.',
+    description: 'Core programming, relational databases, and foundational computer science.',
     skills: [
       'Python',
       'SQL',
@@ -85,11 +85,11 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    id: 'data-analytics',
+    id: 'data-analytics-visualization',
     title: 'Data Analytics & Visualization',
     icon: 'BarChart3',
     accent: 'blue',
-    description: 'Business intelligence, Power Query ETL, DAX modeling, and reporting.',
+    description: 'Business intelligence dashboards, data transformations, and modeling.',
     skills: [
       'Microsoft Excel',
       'Power BI',
@@ -99,11 +99,11 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    id: 'machine-learning',
+    id: 'machine-learning-data-science',
     title: 'Machine Learning & Data Science',
     icon: 'Layers',
     accent: 'violet',
-    description: 'Data wrangling, exploratory analysis, statistical visualization, and ML.',
+    description: 'Data wrangling, exploratory analysis, statistical plots, and predictive ML.',
     skills: [
       'Pandas',
       'NumPy',
@@ -118,15 +118,20 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    id: 'dl-llm',
-    title: 'Deep Learning, NLP & LLMs',
+    id: 'deep-learning-nlp',
+    title: 'Deep Learning & NLP',
     icon: 'Cpu',
     accent: 'purple',
-    description: 'Neural networks, language understanding, and Gemini API workflows.',
+    description: 'Neural network architectures and natural language processing.',
+    skills: ['ANN', 'CNN', 'Natural Language Processing'],
+  },
+  {
+    id: 'generative-ai-llms',
+    title: 'Generative AI & LLMs',
+    icon: 'Sparkles',
+    accent: 'blue',
+    description: 'Large language model integration and prompt engineering fundamentals.',
     skills: [
-      'ANN',
-      'CNN',
-      'Natural Language Processing',
       'Google Gemini API',
       'LLM Integration',
       'Prompt Engineering',
@@ -135,11 +140,11 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    id: 'rag-agentic',
+    id: 'rag-agentic-ai',
     title: 'RAG & Agentic AI',
-    icon: 'Sparkles',
-    accent: 'blue',
-    description: 'Hybrid retrieval pipelines, vector databases, tool calling, and multi-agent orchestration.',
+    icon: 'Bot',
+    accent: 'violet',
+    description: 'Retrieval-augmented generation, hybrid search, tool calling, and multi-agent orchestration.',
     skills: [
       'RAG Architecture',
       'Document Loading',
@@ -158,17 +163,19 @@ export const SKILL_CATEGORIES = [
   },
   {
     id: 'tools-frameworks',
-    title: 'Tools, Frameworks & AI Productivity',
-    icon: 'Globe',
-    accent: 'violet',
-    description: 'Backend APIs, interactive apps, containerization, and modern AI workflows.',
+    title: 'Tools & Frameworks',
+    icon: 'Wrench',
+    accent: 'purple',
+    description: 'Web frameworks, RESTful services, version control, and containerization.',
+    skills: ['Streamlit', 'FastAPI', 'REST APIs', 'Git', 'GitHub', 'Docker'],
+  },
+  {
+    id: 'ai-productivity-tools',
+    title: 'AI Productivity Tools',
+    icon: 'Terminal',
+    accent: 'blue',
+    description: 'Modern AI assistants and agentic development environments.',
     skills: [
-      'FastAPI',
-      'Streamlit',
-      'REST APIs',
-      'Git',
-      'GitHub',
-      'Docker',
       'ChatGPT',
       'Claude',
       'Google Gemini',
@@ -180,7 +187,7 @@ export const SKILL_CATEGORIES = [
 ];
 
 // =============================================================================
-// Projects
+// Projects (aligned with resume)
 // Leave githubUrl / liveUrl as '' until you publish the repository or demo.
 // =============================================================================
 export const PROJECTS = [
@@ -189,10 +196,10 @@ export const PROJECTS = [
     title: 'RecallMe AI – Your Second Brain',
     category: 'Multimodal RAG · Second Brain',
     description:
-      'Local-first, multimodal personal memory assistant supporting text notes, voice recordings (Whisper), images (Tesseract OCR), and PDF extraction with category suggestion, auto-tagging, entity extraction, and conversation memory.',
+      'Developed a local-first, multimodal personal memory assistant supporting text notes, voice recordings (Whisper), images (Tesseract OCR), and PDF document extraction with category suggestion, auto-tagging, entity extraction, and conversation memory.',
     highlights: [
-      'Implemented RAG combining Sentence Transformer embeddings, ChromaDB vector search, SQLite FTS5 BM25 retrieval, and RRF hybrid search',
-      'Added Cross-Encoder reranking and Google Gemini synthesis for accurate, citation-grounded answers',
+      'Implemented Retrieval-Augmented Generation (RAG) combining Sentence Transformer embeddings, ChromaDB vector search, SQLite FTS5 BM25 retrieval, and RRF hybrid search with Cross-Encoder reranking for citation-grounded answers',
+      'Built multimodal ingestion across text, audio, images, and PDFs exposed through FastAPI and Streamlit',
     ],
     technologies: [
       'Python',
@@ -215,7 +222,7 @@ export const PROJECTS = [
       'Architected an autonomous multi-agent data analytics platform using a LangGraph StateGraph coordinating a Supervisor and specialized profiling, cleaning, EDA, SQL, Python, visualization, verification, and reporting agents.',
     highlights: [
       'Integrated tool calling across deterministic Pandas, Scikit-learn, Plotly, and read-only SQLite tools',
-      'Built Human-in-the-Loop (HITL) approvals, multi-layer verification, and fail-closed Docker sandbox isolation',
+      'Implemented Human-in-the-Loop (HITL) approvals, multi-layer verification, and fail-closed Docker sandbox isolation',
     ],
     technologies: [
       'Python',
@@ -232,36 +239,14 @@ export const PROJECTS = [
     liveUrl: '',
   },
   {
-    id: 'querylens-ai',
-    title: 'QueryLens AI',
-    category: 'Generative AI · Text-to-SQL',
-    description:
-      'Self-correcting Text-to-SQL data analyst powered by the Google Gemini API. Translates plain-English questions into read-only SQL against SQLite databases or uploaded CSVs with auto-charts and zero-hallucination summaries.',
-    highlights: [
-      'Schema-only grounding with Pydantic structured outputs (SQLPlan) and read-only SQLite guardrails',
-      'Bounded self-correction retry loop, FastAPI + AI copilot UI, and Streamlit dashboard',
-    ],
-    technologies: [
-      'Python',
-      'Google Gemini API',
-      'FastAPI',
-      'Streamlit',
-      'SQLite',
-      'Pydantic',
-      'Plotly',
-    ],
-    githubUrl: 'https://github.com/Subrat398/querylens-ai',
-    liveUrl: '',
-  },
-  {
     id: 'used-car-price-prediction',
     title: 'Used Car Price Prediction',
     category: 'Machine Learning · Regression',
     description:
-      'Developed a supervised Machine Learning regression pipeline to predict used car resale prices from vehicle characteristics, covering data cleaning, EDA, feature engineering, and categorical encoding.',
+      'Developed a supervised Machine Learning regression pipeline to predict used car resale prices from vehicle characteristics, performing data cleaning, exploratory data analysis (EDA), feature engineering, and categorical encoding.',
     highlights: [
-      'Performed exploratory data analysis and visual diagnostics with Pandas, NumPy, Matplotlib, and Seaborn',
-      'Trained and evaluated regression models in Scikit-learn using standard performance metrics to assess accuracy',
+      'Performed data cleaning, EDA, feature engineering, and categorical encoding on vehicle attributes',
+      'Trained and evaluated regression models in Scikit-learn using standard performance metrics to assess prediction accuracy',
     ],
     technologies: [
       'Python',
@@ -280,10 +265,10 @@ export const PROJECTS = [
     title: 'HR Data Analysis Dashboard',
     category: 'Business Intelligence · Power BI',
     description:
-      'Developed an interactive HR analytics dashboard in Power BI to examine employee demographics, workforce distribution, and attrition trends across departments, job roles, and age groups.',
+      'Developed an interactive HR analytics dashboard to examine employee demographics, workforce distribution, and attrition trends across departments, job roles, and age groups.',
     highlights: [
-      'Implemented Power Query data transformations and structured Excel data modeling',
-      'Created custom DAX measures, KPI cards, and interactive slicers for data-driven workforce reporting',
+      'Implemented Power Query data transformations and Excel-backed data modeling',
+      'Built custom DAX measures, KPI cards, and interactive slicers for data-driven workforce reporting',
     ],
     technologies: ['Power BI', 'Microsoft Excel', 'Power Query', 'DAX'],
     githubUrl: '',
@@ -294,10 +279,10 @@ export const PROJECTS = [
     title: 'Sales Data Analysis',
     category: 'Data Analytics · Python EDA',
     description:
-      'Performed data cleaning, preprocessing, and exploratory data analysis (EDA) on sales datasets to identify revenue patterns, product performance trends, and actionable business insights.',
+      'Performed data cleaning, preprocessing, and exploratory data analysis (EDA) on sales datasets to identify revenue patterns and product performance trends.',
     highlights: [
       'Cleaned and preprocessed transactional sales datasets with NumPy and Pandas',
-      'Created statistical visualizations and comparison charts using Matplotlib and Seaborn to evaluate revenue distribution',
+      'Created statistical visualizations and comparison charts with Matplotlib and Seaborn to evaluate sales performance, revenue distribution, and actionable business insights',
     ],
     technologies: ['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn'],
     githubUrl: '',

@@ -23,7 +23,7 @@ export default function Projects() {
             <span className="gradient-text">applied builds</span>
           </h2>
           <p className="section-subtitle">
-            Practical projects across machine learning, Python software development, and interactive business intelligence.
+            Hands-on projects across Multimodal RAG, Agentic AI, Machine Learning, Power BI dashboards, and Python Data Analysis.
           </p>
         </div>
 
